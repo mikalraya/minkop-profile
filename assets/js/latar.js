@@ -71,7 +71,7 @@
   }
   try { siapkan(); } catch (e) { akar.classList.add('tanpa-webgl'); return; }
 
-  var bagian = [], dpr = 1, W = 0, H = 0, terakhir = -1;
+  var bagian = [], dpr = 1, W = 0, H = 0, terakhir = -1, polos = '';
   function ukur() {
     W = kanvas.clientWidth; H = kanvas.clientHeight;
     dpr = Math.min(window.devicePixelRatio || 1, W < 800 ? 1.5 : 1.25);
@@ -81,7 +81,7 @@
       var w = WARNA[el.dataset.latar];
       return { y: el.getBoundingClientRect().top + window.scrollY, w: rgb(w[0]), t: rgb(w[1]), benih: i * 1.37 + .6 };
     });
-    terakhir = -1; gambar();
+    terakhir = -1; polos = ''; gambar();
   }
   function gambar() {
     var s = window.scrollY;
@@ -93,6 +93,9 @@
       if (y < -batas) dasar = [b.w[0], b.w[1], b.w[2], 1];
       else if (y < H + batas && aktif.length < 2) aktif.push({ b: b, y: y });
     });
+    var kunci = aktif.length ? '' : dasar.join();                 // tanpa tepi di layar gambarnya sama persis: tidak perlu dilukis ulang
+    if (kunci && kunci === polos) return;
+    polos = kunci;
     var w = [], t = [], e = [];
     for (var i = 0; i < 2; i++) {
       var a = aktif[i];

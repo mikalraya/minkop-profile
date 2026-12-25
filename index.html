@@ -108,26 +108,52 @@
   </div>
 </section>
 
-<!-- ============ CERITA ============ -->
-<section class="bagian cerita" id="cerita" data-latar="tosca">
-  <div class="cerita__judul">
-    <h2 class="judul" data-tampak>Masuk gang, cari pintu kayu berukir</h2>
+<!-- ============ CERITA: kamera berjalan masuk gang mengikuti scroll ============ -->
+<section class="cerita" id="cerita" data-latar="tosca">
+  <div class="gang" id="gang">
+    <div class="gang__adegan" role="img" aria-label="Ilustrasi gang dengan kotak lampu Minkop, dan pintu kayu berukir yang terbuka ke meja bar">
+      <span class="gang__matahari"></span>
+      <img class="gang__awan" src="assets/img/gang/awan.svg" width="260" height="130" alt="" loading="lazy"><img class="gang__awan gang__awan--2" src="assets/img/gang/awan.svg" width="260" height="130" alt="" loading="lazy">
+      <div class="gang__kamera"><div class="gang__ruang">
+        <!-- Posisi tiap bidang dalam satuan gambar (137 satuan = 1 meter): x kiri-kanan, y tinggi dari mata, z kedalaman. Tanah di y 220. -->
+        <span class="bid bid--lantai gang__jalan" style="--x:-1900;--y:221;--z:0;--w:3800;--h:1500"></span>
+        <span class="bid bid--lantai gang__paving" style="--x:-210;--y:220;--z:-2400;--w:420;--h:2400"></span>
+        <img class="bid" src="assets/img/gang/belakang.svg" width="960" height="300" alt="" loading="lazy" style="--x:-480;--y:-400;--z:-2700;--w:960;--h:300">
+        <img class="bid bid--tajam gang__dalam" src="assets/img/gang/dalam.svg" width="300" height="340" alt="" loading="lazy" style="--x:-162;--y:-130;--z:-2490;--w:324;--h:367">
+        <span class="bid gang__cahaya" style="--x:-162;--y:-130;--z:-2488;--w:324;--h:367"></span>
+        <img class="bid bid--tajam" src="assets/img/gang/ujung.svg" width="440" height="420" alt="" loading="lazy" style="--x:-220;--y:-200;--z:-2400;--w:440;--h:420">
+        <span class="bid bid--tajam gang__pintu" style="--x:-129;--y:-140;--z:-2398;--w:258;--h:360"><img src="assets/img/pintu/kusen-saja.svg" width="760" height="1060" alt="" loading="lazy"><img class="gang__daun" src="assets/img/pintu/daun-luar.svg" width="260" height="730" alt="" loading="lazy"><img class="gang__daun gang__daun--kanan" src="assets/img/pintu/daun-luar.svg" width="260" height="730" alt="" loading="lazy"></span>
+        <img class="bid bid--kiri" src="assets/img/gang/dinding-kiri.svg" width="2400" height="420" alt="" loading="lazy" style="--x:-210;--y:-200;--z:0;--w:2400;--h:420">
+        <img class="bid bid--kanan" src="assets/img/gang/dinding-kanan.svg" width="2400" height="420" alt="" loading="lazy" style="--x:210;--y:-200;--z:-2400;--w:2400;--h:420">
+        <img class="bid" src="assets/img/gang/pot-merah.svg" width="240" height="180" alt="" loading="lazy" style="--x:-216;--y:128;--z:-2340;--w:122;--h:92">
+        <img class="bid" src="assets/img/gang/pot-tosca.svg" width="240" height="180" alt="" loading="lazy" style="--x:100;--y:128;--z:-2340;--w:122;--h:92">
+        <img class="bid bid--kanan" src="assets/img/sepeda.svg" width="640" height="390" alt="" loading="lazy" style="--x:192;--y:84;--z:-2080;--w:224;--h:136">
+        <img class="bid bid--tajam" src="assets/img/gang/lampu-tali.svg" width="420" height="130" alt="" loading="lazy" style="--x:-210;--y:-200;--z:-2050;--w:420;--h:130">
+        <span class="bid gang__sinar" style="--x:-294;--y:-150;--z:-1754;--w:290;--h:290"></span><span class="bid bid--kiri gang__sinar" style="--x:-208;--y:-150;--z:-1609;--w:290;--h:290"></span>
+        <img class="bid bid--tajam" src="assets/img/jalan/kotak-lampu.svg" width="224" height="524" alt="" loading="lazy" style="--x:-206;--y:-50;--z:-1750;--w:115;--h:270">
+        <img class="bid bid--tajam" src="assets/img/gang/umbul.svg" width="420" height="130" alt="" loading="lazy" style="--x:-210;--y:-200;--z:-1450;--w:420;--h:130">
+        <img class="bid" src="assets/img/gang/pot-krem.svg" width="240" height="180" alt="" loading="lazy" style="--x:-214;--y:108;--z:-1250;--w:150;--h:112">
+        <img class="bid" src="assets/img/gang/pot-merah.svg" width="240" height="180" alt="" loading="lazy" style="--x:62;--y:108;--z:-1130;--w:150;--h:112">
+        <img class="bid bid--tajam" src="assets/img/gang/lampu-tali.svg" width="420" height="130" alt="" loading="lazy" style="--x:-210;--y:-200;--z:-900;--w:420;--h:130">
+        <img class="bid" src="assets/img/gang/pot-tosca.svg" width="240" height="180" alt="" loading="lazy" style="--x:62;--y:108;--z:-640;--w:150;--h:112">
+        <img class="bid bid--tajam" src="assets/img/gang/umbul.svg" width="420" height="130" alt="" loading="lazy" style="--x:-210;--y:-200;--z:-350;--w:420;--h:130">
+        <img class="bid" src="assets/img/gang/pot-merah.svg" width="240" height="180" alt="" loading="lazy" style="--x:-214;--y:108;--z:-260;--w:150;--h:112">
+        <img class="bid bid--muka" src="assets/img/gang/rumah-kiri.svg" width="1650" height="700" alt="" loading="lazy" style="--x:-1860;--y:-480;--z:0;--w:1650;--h:700">
+        <img class="bid bid--muka" src="assets/img/gang/rumah-kanan.svg" width="1650" height="700" alt="" loading="lazy" style="--x:210;--y:-480;--z:0;--w:1650;--h:700">
+        <span class="bid bid--tajam gang__plang" style="--x:-486;--y:-152;--z:30;--w:262;--h:372"><b>Gg. Balingbing 1</b></span>
+        <img class="bid bid--muka" src="assets/img/gang/tiang.svg" width="1100" height="870" alt="" loading="lazy" style="--x:330;--y:-650;--z:70;--w:1100;--h:870">
+      </div></div>
+      <span class="gang__sobek"></span>
+    </div>
+    <div class="gang__judul"><h2 class="judul" data-tampak>Masuk gang, cari pintu kayu berukir</h2></div>
+    <ol class="gang__langkah" id="gang-langkah">
+      <li class="kini"><p class="gang__arah">Dari Jalan Otista, belok ke <b>Gang Balingbing 1</b>.</p></li>
+      <li><p class="gang__arah">Cari <b>kotak lampu putih</b> bertulisan minkop &amp; space.</p></li>
+      <li><p class="gang__arah">Lalu <b>pintu kayu</b> dengan ukiran bunga.</p></li>
+      <li><p class="gang__arah">Di baliknya ada meja bar, dan kamu <b>boleh lama</b>.</p>
+        <p>Datang untuk ketemu, ngobrol, makan, atau sekadar ngopi, tanpa harus buru-buru pulang. Di dalam ada mesin espresso merah, juga telepon umum merah di dinding kayu.</p></li>
+    </ol>
   </div>
-  <figure class="cerita__pintu" data-laju="-.1">
-    <img src="assets/img/cerita/pintu.svg" width="760" height="1060" alt="Ilustrasi pintu kayu dua daun berukir bunga dengan kerawang di atasnya" loading="lazy">
-  </figure>
-  <div class="cerita__teks" data-tampak>
-    <p class="besar">Dari Jalan Otista, belok ke Gang Balingbing 1. Cari kotak lampu putih bertulisan minkop &amp; space, lalu pintu kayu dengan ukiran bunga.</p>
-    <p>Di baliknya ada meja bar, dan kamu boleh lama. Datang untuk ketemu, ngobrol, makan, atau sekadar ngopi, tanpa harus buru-buru pulang.</p>
-  </div>
-  <figure class="cerita__mesin" data-laju=".09">
-    <img src="assets/img/cerita/mesin.svg" width="600" height="450" alt="Ilustrasi mesin espresso merah dengan deretan cangkir di atasnya" loading="lazy">
-    <figcaption>Mesin espresso merah di meja bar.</figcaption>
-  </figure>
-  <figure class="cerita__telepon" data-laju="-.14">
-    <img src="assets/img/cerita/telepon.svg" width="460" height="500" alt="Ilustrasi telepon umum merah di dinding papan kayu yang dipasang miring" loading="lazy">
-    <figcaption>Telepon umum merah di dinding kayu.</figcaption>
-  </figure>
 </section>
 
 <!-- ============ RACIKAN: gelas terisi mengikuti scroll ============ -->

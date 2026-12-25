@@ -225,25 +225,69 @@ a[href], button, [role="button"] { cursor: pointer; }
 figcaption { margin-top: .9rem; font-weight: 600; max-width: 32ch; text-wrap: balance; }
 figure img { width: 100%; height: auto; }
 
-/* ---------- cerita ---------- */
-.cerita { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; padding-bottom: 28svh; }
-.cerita__judul { grid-column: 1 / 9; grid-row: 1; z-index: 1; }
-.cerita__pintu { grid-column: 9 / 13; grid-row: 1 / 3; align-self: start; }
-.cerita__teks { grid-column: 2 / 7; grid-row: 2; margin-top: 3.2rem; display: grid; gap: 1rem; align-content: start; }
-.cerita__mesin { grid-column: 1 / 7; grid-row: 3; margin-top: 12svh; }
-.cerita__telepon { grid-column: 8 / 12; grid-row: 3; margin-top: 22svh; }
-.cerita__telepon img { rotate: 3deg; }
-@media (max-width: 900px) {
-  .cerita__judul { grid-column: 1 / 13; }
-  .cerita__teks { grid-column: 1 / 8; grid-row: 2; margin-top: 2.6rem; }
-  .cerita__pintu { grid-column: 8 / 13; grid-row: 2; margin-top: 5rem; }
+/* ---------- cerita: berjalan masuk gang ----------
+   Ruang 3D dari bidang datar. --u: satu satuan gambar, 900 satuan = tinggi layar. --r: gambar dirender r kali
+   lebih besar lalu dikecilkan lagi, supaya tetap tajam saat dekat kamera. Kamera digerakkan di main.js. */
+.cerita { height: 440svh; padding-bottom: 20svh; }
+.gang { --u: calc(100svh / 900); position: sticky; top: 0; height: 112svh; overflow: hidden; }   /* 12svh terakhir: tepi sobek, baru terlihat saat adegan lewat */
+.gang__adegan { position: absolute; inset: 0; }
+.gang__kamera { position: absolute; left: 0; top: 0; width: 0; height: 0; perspective: calc(var(--u) * 900); perspective-origin: 0 0; transform: translate(62vw, calc(var(--u) * 645)); }
+.gang__ruang { position: absolute; transform-style: preserve-3d; transform: translateZ(calc(var(--u) * -285)); will-change: transform; }
+.bid {
+  --r: 1; position: absolute; left: 0; top: 0; width: calc(var(--w) * var(--u) * var(--r)); height: calc(var(--h) * var(--u) * var(--r)); transform-origin: 0 0;
+  transform: translate3d(calc(var(--x) * var(--u)), calc(var(--y) * var(--u)), calc(var(--z) * var(--u))) var(--putar,) scale(calc(1 / var(--r)));
 }
-@media (max-width: 600px) {
-  .cerita__teks { grid-column: 1 / 13; }
-  .cerita__pintu { grid-column: 3 / 13; grid-row: 3; margin: 3.5rem calc(var(--tepi) * -1) 0 0; }
-  .cerita__mesin { grid-column: 1 / 12; grid-row: 4; margin-top: 4rem; margin-left: -4%; }
-  .cerita__telepon { grid-column: 4 / 13; grid-row: 5; margin-top: 4rem; }
+.bid--kiri { --putar: rotateY(90deg); --r: 1.7; } .bid--kanan { --putar: rotateY(-90deg); --r: 1.7; } .bid--lantai { --putar: rotateX(90deg); }
+.bid--muka { --r: 1.5; } .bid--tajam { --r: 2.2; }
+@media (min-resolution: 1.5dppx) { .bid { --r: 1; } .bid--tajam { --r: 1.4; } }
+.gang__jalan { background: linear-gradient(#E9DDC6 0 5%, var(--kopi) 5% 5.5%, #5A4A46 5.5%); }
+.gang__jalan::after { content: ""; position: absolute; left: 0; right: 0; top: 34%; height: 2.4%; background: repeating-linear-gradient(90deg, var(--kuning) 0 6%, transparent 6% 10%); }
+.gang__paving { background: linear-gradient(90deg, #46413F 0 5%, var(--kopi) 5% 6.2%, transparent 6.2% 93.8%, var(--kopi) 93.8% 95%, #46413F 95%), url(../img/gang/paving.svg) 0 0 / calc(var(--u) * 84); }
+.gang__cahaya { background: radial-gradient(circle, #FFE9B0, var(--kuning) 80%); }
+.gang__sinar { background: radial-gradient(closest-side, rgb(255 246 214 / .9), rgb(255 231 160 / .45) 45%, transparent); opacity: 0; }
+.gang__pintu { transform-style: preserve-3d; }
+.gang__pintu > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.gang__pintu > .gang__daun { left: 15.79%; top: 22.64%; width: 34.21%; height: 68.87%; transform-origin: 0 50%; transform: rotateY(calc(var(--buka, 0) * -112deg)); }
+.gang__pintu > .gang__daun--kanan { left: 50%; transform-origin: 100% 50%; transform: rotateY(calc(var(--buka, 0) * 112deg)) translateX(-100%) scaleX(-1); }
+.gang__plang b {
+  position: absolute; left: 0; top: 0; width: 100%; height: 17%; display: grid; place-items: center; color: var(--krem); background: #2F6B46;
+  border: calc(var(--u) * var(--r) * 5) solid var(--kopi); border-radius: calc(var(--u) * var(--r) * 8); font: 400 calc(var(--u) * var(--r) * 29)/1 var(--judul); white-space: nowrap;
 }
+.gang__plang::before { content: ""; position: absolute; right: 5%; top: 8%; bottom: 0; width: 5.5%; background: #A9A39B; border: calc(var(--u) * var(--r) * 4) solid var(--kopi); border-bottom: 0; }
+.gang__matahari { position: absolute; right: 21vw; top: 9svh; width: 15svh; aspect-ratio: 1; border-radius: 50%; background: var(--kuning); border: 4px solid var(--kopi); box-shadow: 0 0 0 1.6svh var(--tosca), 0 0 0 calc(1.6svh + 4px) var(--kopi); }
+.gang__awan { position: absolute; right: 16vw; top: 18svh; width: 21svh; height: auto; }
+.gang__awan--2 { right: 31vw; top: 28svh; width: 11svh; }
+.gang__sobek { position: absolute; left: 0; right: 0; bottom: -1px; height: 11svh; background: url(../img/gang/sobek.svg) 0 0 / auto 100% repeat-x; }
+.gang__judul { position: absolute; left: var(--tepi); top: 11svh; max-width: min(60rem, 56vw); will-change: transform; }
+.gang__judul .judul { font-size: clamp(2.4rem, min(1.1rem + 4.6vw, 13svh), 6rem); }
+.gang__langkah { position: absolute; left: var(--tepi); bottom: 21svh; width: clamp(17rem, 40vw, 36rem); display: grid; align-items: end; }
+.gang__langkah li {
+  grid-area: 1 / 1; display: grid; gap: .7rem; padding: 1.3rem 1.5rem 1.4rem; background: #FFF6E4; border: 4px solid var(--kopi); border-radius: 14px; box-shadow: 0 6px 0 var(--kopi);
+  opacity: 0; translate: 0 1.6rem; rotate: 2deg; transition: opacity .25s, translate .45s var(--pegas), rotate .45s var(--pegas);   /* hanya transparan: pembaca layar tetap membaca keempatnya */
+}
+.gang__langkah li.kini { z-index: 1; opacity: 1; translate: 0 0; rotate: 0deg; transition-delay: .12s; }
+.gang__arah { font: 400 clamp(1.45rem, min(1.05rem + 1.4vw, 5svh), 2.7rem)/1.1 var(--judul); text-wrap: balance; }
+.gang__arah b { font-weight: 400; color: #A32716; }
+.gang__langkah p:not(.gang__arah) { text-wrap: pretty; }
+@media (max-aspect-ratio: 1/1) {
+  .gang__judul { right: var(--tepi); max-width: none; top: 10svh; }
+  .gang__judul .judul { font-size: clamp(2.3rem, min(10.6vw, 6.4svh), 5rem); }
+  .gang__langkah { right: var(--tepi); bottom: 16svh; width: auto; max-width: 38rem; }
+  .gang__langkah li { padding: 1rem 1.1rem 1.1rem; gap: .5rem; }
+  .gang__matahari { right: 9vw; top: 31svh; width: 8svh; } .gang__awan { right: 3vw; top: 35svh; width: 11svh; } .gang__awan--2 { display: none; }
+}
+@media (max-height: 500px) and (min-width: 560px) {
+  .gang__judul .judul { font-size: 2.2rem; } .gang__langkah { width: 44vw; bottom: 17svh; } .gang__langkah li { padding: .7rem .9rem .8rem; gap: .3rem; }
+  .gang__arah { font-size: 1.25rem; } .gang__langkah p:not(.gang__arah) { font-size: .88rem; line-height: 1.4; }
+}
+/* gerak dikurangi atau tanpa JavaScript: satu gambar diam, semua petunjuk berjajar di bawahnya */
+.tenang .cerita, html:not(.js) .cerita { height: auto; padding: 14svh 0 20svh; }
+.tenang .gang, html:not(.js) .gang { position: relative; height: auto; }
+.tenang .gang__adegan, html:not(.js) .gang__adegan { position: relative; height: 100svh; overflow: hidden; margin-top: 3svh; }
+.tenang .gang__judul, html:not(.js) .gang__judul { position: relative; left: 0; right: auto; top: 0; padding-inline: var(--tepi); max-width: 60rem; }
+.tenang .gang, html:not(.js) .gang { display: flex; flex-direction: column; } .tenang .gang__judul, html:not(.js) .gang__judul { order: -1; }
+.tenang .gang__langkah, html:not(.js) .gang__langkah { position: relative; left: 0; right: auto; bottom: 0; width: auto; max-width: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); align-items: start; gap: 1.2rem; padding: 2rem var(--tepi) 1rem; }
+.tenang .gang__langkah li, html:not(.js) .gang__langkah li { grid-area: auto; align-content: start; opacity: 1; translate: none; rotate: none; }
 
 /* ---------- racikan ---------- */
 .racikan { height: 460svh; }

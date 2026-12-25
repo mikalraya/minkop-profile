@@ -75,6 +75,36 @@
     langkah.forEach(function (li, i) { li.classList.toggle('kini', i === Math.max(kini, 0) && (kini >= 0 || satuKolom.matches)); });
   }
 
+  /* ================= GANG =================
+     Kamera berjalan dari seberang jalan sampai depan pintu. Jarak dalam satuan gambar: mulut gang di 0, pintu di 2400. */
+  var cerita = $('#cerita'), gang = $('#gang'), kamera = $('.gang__kamera'), ruang = $('.gang__ruang'), judulGang = $('.gang__judul');
+  var pintuGang = $('.gang__pintu'), cahaya = $('.gang__cahaya'), dalam = $('.gang__dalam'), jalanDepan = $('.gang__jalan'), sinar = $$('.gang__sinar'), langit = $$('.gang__matahari, .gang__awan'), langkahGang = $$('#gang-langkah li');
+  var bidang = $$('.bid:not(.bid--kiri):not(.bid--kanan):not(.bid--lantai):not(.gang__sinar):not(.gang__cahaya):not(.gang__dalam)', ruang).map(function (el) { return { el: el, z: -parseFloat(el.style.getPropertyValue('--z')), a: 1 }; });
+  function campur(a, b, t) { return a + (b - a) * t; }
+  function pudar(el, a) { el.style.opacity = a.toFixed(2); el.style.visibility = a > .004 ? '' : 'hidden'; }
+  function masukGang(p) {
+    var u = vh / 900, lebar = vw / u, tegak = vw <= vh;
+    var s0 = Math.min(jepit(.36 + lebar * .00025, .44, .82), lebar / 1000), s1 = Math.min(2.2, lebar * .97 / 258);       // besar gambar di mulut gang dan di depan pintu
+    var d0 = 900 / s0 + 2400, d1 = 900 / s1, t = rentang(p, .03, .8);
+    var d = (campur(d0, d1, t) + d0 * Math.pow(d1 / d0, t)) / 2;                                   // jarak kamera ke pintu
+    var y = campur((tegak ? 700 : 810) - 220 * s0, (tegak ? 690 : 900) - 220 * s1, halus(t));
+    var x = (tegak ? .5 : campur(.62, .67, t)) * vw;
+    kamera.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (y * u).toFixed(1) + 'px,0)';
+    ruang.style.transform = 'translateZ(' + ((3300 - d) * u).toFixed(2) + 'px)';
+    bidang.forEach(function (b) {                                                                  // yang sudah terlewati kamera disembunyikan
+      var jarak = d - 2400 + b.z, a = b.z < 1 ? (jarak > 30 ? 1 : 0) : jepit((jarak - 70) / 90, 0, 1);
+      if (a !== b.a) { b.a = a; b.el.style.visibility = a ? '' : 'hidden'; if (b.z >= 1) b.el.style.opacity = a; }
+    });
+    judulGang.style.transform = tenang ? '' : 'translate3d(0,' + (-rentang(p, .05, .34) * vh * .75).toFixed(1) + 'px,0)';
+    langit.forEach(function (el, i) { el.style.transform = 'translate3d(' + (i * p * 40).toFixed(1) + 'px,' + (-p * vh * (.1 + i * .05)).toFixed(1) + 'px,0)'; });
+    pintuGang.style.setProperty('--buka', halus(rentang(p, .74, .92)).toFixed(3));
+    pudar(cahaya, 1 - rentang(p, .8, .93)); dalam.style.visibility = p > .7 ? '' : 'hidden'; jalanDepan.style.visibility = d > 2380 ? '' : 'hidden';
+    var terang = rentang(p, .2, .3) * rentang(d, 760, 900);
+    sinar.forEach(function (el) { pudar(el, terang); });
+    var kini = p < .2 ? 0 : p < .58 ? 1 : p < .78 ? 2 : 3;
+    langkahGang.forEach(function (li, i) { li.classList.toggle('kini', i === kini); });
+  }
+
   /* ================= UKURAN ================= */
   var ruas = {}, laju = [], etiket = [], vh = 0, vw = 0;
   var racikan = $('#racikan'), jalan = $('#lokasi'), dunia = $('#dunia'), sepeda = $('#sepeda'), jauh = $('.jalan__jauh'), aspal = $('.jalan__aspal'), miniPintu = $('#pintu-mini');
@@ -84,6 +114,8 @@
   function ukur() {
     vh = window.innerHeight; vw = window.innerWidth;
     panggung.style.setProperty('--bawah', papan.offsetTop + papan.offsetHeight + 11 + 'px');   // 11 = bingkai merah papan
+    ruas.cerita = [atas(cerita), cerita.offsetHeight - parseFloat(getComputedStyle(cerita).paddingBottom) - gang.offsetHeight];
+    if (tenang) masukGang(.98);
     ruas.racikan = [atas(racikan), racikan.offsetHeight]; ruas.jalan = [atas(jalan), jalan.offsetHeight];
     ruas.dunia = dunia.offsetWidth; ruas.sepeda = sepeda.getBoundingClientRect().width; ruas.mini = miniPintu.offsetLeft;
     laju = $$('[data-laju]').map(function (el) { return { el: el, k: +el.dataset.laju * Math.min(1, .35 + vw / 1700), y: atas(el) + el.offsetHeight / 2 }; });
@@ -93,7 +125,7 @@
   }
 
   /* ================= GAMBAR TIAP FRAME ================= */
-  var mx = 0, my = 0, tx = 0, ty = 0, terjadwal = false, sembunyi = null;
+  var mx = 0, my = 0, tx = 0, ty = 0, terjadwal = false, sembunyi = null, gangTampil = null;
   function minta() { if (!terjadwal) { terjadwal = true; requestAnimationFrame(frame); } }
   function frame() {
     terjadwal = false;
@@ -124,6 +156,9 @@
         var berikut = etiket[i + 1], t = rentang(s, berikut.y - vh, berikut.y - vh * .12);
         e.el.style.transform = t && !jeda ? 'scale(' + (1 - .055 * t).toFixed(4) + ') rotate(' + ((i % 2 ? .8 : -.8) * t).toFixed(2) + 'deg)' : '';
       });
+      var c = (s - ruas.cerita[0]) / ruas.cerita[1], dekat = c > -.5 && c < 1.5;
+      if (dekat !== gangTampil) { gangTampil = dekat; kamera.style.visibility = dekat ? '' : 'hidden'; }
+      if (dekat) masukGang(jepit(c, 0, 1));
       var r = ruas.racikan, p = (s - r[0]) / (r[1] - vh);
       if (p > -.4 && p < 1.3) isiGelas(jepit(p, 0, 1));
     }
