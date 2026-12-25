@@ -1,0 +1,8 @@
+# Arsip desain lama, hanya disimpan di komputer
+_versi-baru/
+_versi-lama/
+
+# Berkas sistem
+Thumbs.db
+Desktop.ini
+.DS_Store
